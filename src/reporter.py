@@ -8,9 +8,16 @@ class DataFrameReporter:
         if title is not None:
             print(title)# добавьте в класс метод show_report
         
-        cols_count = df.shape[1]
-        rows_count = df.shape[0]
-        duplicates_count = df.duplicated().sum()
-        duplicates_share = df.duplicated().mean()
+        print('Количество столбцов:', df.shape[1])
+        print('Количество строк:', df.shape[0])
 
-        formatted_share = format(duplicates_share, self.percent_format)
+        duplicates = df.duplicated().sum()
+        print('Количество дубликатов:', duplicates)
+
+        print('Доля дубликатов:', format(duplicates / df.shape[0], self.percent_format))
+
+        print(df.describe(include='all' if self.include_all else None))
+        
+        print('Количество пропусков:', df.isna().sum().sum())
+        
+        print('Доля пропусков:', format(df.isna().sum().sum() / df.size, self.float_format))
